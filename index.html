@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TheSocialMediaAcademy.in — Build your dream. Not someone else's.</title>
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Satoshi:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,700;0,800;1,300;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --neon: #CCFF00;
+  --neon2: #d4ff1a;
+  --bg: #080808;
+  --bg2: #0e0e0e;
+  --bg3: #141414;
+  --bg4: #1a1a1a;
+  --glass: rgba(255,255,255,0.04);
+  --glass2: rgba(255,255,255,0.07);
+  --border: rgba(255,255,255,0.08);
+  --border2: rgba(255,255,255,0.14);
+  --text: #f5f5f5;
+  --muted: rgba(245,245,245,0.5);
+  --dim: rgba(245,245,245,0.22);
+  --glow: 0 0 40px rgba(204,255,0,0.35), 0 0 80px rgba(204,255,0,0.12);
+  --glow-sm: 0 0 20px rgba(204,255,0,0.25);
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* CUSTOM CURSOR */
+.cursor { position: fixed; width: 10px; height: 10px; background: var(--neon); border-radius: 50%; pointer-events: none; z-index: 9999; transform: translate(-50%,-50%); transition: width .2s, height .2s, opacity .2s; mix-blend-mode: difference; }
+.cursor-ring { position: fixed; width: 36px; height: 36px; border: 1.5px solid rgba(204,255,0,0.4); border-radius: 50%; pointer-events: none; z-index: 9998; transform: translate(-50%,-50%); transition: all .12s ease; }
+
+/* NOISE OVERLAY */
+body::before {
+  content: '';
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* GRID BG */
+.grid-bg {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image: linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+  z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 1.75rem;
+  height: 60px;
+  width: min(1100px, calc(100% - 40px));
+  background: rgba(10,10,10,0.85);
+  backdrop-filter: blur(24px);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+}
+.nav-logo {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: var(--text);
+  text-decoration: none;
+  letter-spacing: -0.01em;
+}
+.nav-logo span { color: var(--neon); }
+.nav-links { display: flex; gap: 2.25rem; list-style: none; }
+.nav-links a { font-size: 0.82rem; font-weight: 500; color: var(--muted); text-decoration: none; transition: color .2s; }
+.nav-links a:hover { color: var(--text); }
+.nav-cta {
+  background: var(--neon); color: #000;
+  font-weight: 800; font-size: 0.8rem;
+  padding: 0.55rem 1.35rem;
+  border-radius: 100px;
+  text-decoration: none;
+  transition: box-shadow .25s, transform .2s;
+  letter-spacing: 0.01em;
+}
+.nav-cta:hover { box-shadow: var(--glow-sm); transform: translateY(-1px); }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center;
+  padding: 7rem 1.5rem 5rem;
+  position: relative; z-index: 1;
+  overflow: hidden;
+}
+.hero-glow {
+  position: absolute; top: 10%; left: 50%; transform: translateX(-50%);
+  width: 700px; height: 400px;
+  background: radial-gradient(ellipse, rgba(204,255,0,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  background: var(--glass2); border: 1px solid var(--border2);
+  padding: 0.4rem 1rem; border-radius: 100px;
+  font-size: 0.78rem; font-weight: 600; color: var(--muted);
+  margin-bottom: 2rem;
+  opacity: 0; animation: fadeUp .7s .1s forwards;
+}
+.hero-badge span { color: var(--neon); }
+.hero-pill { width: 7px; height: 7px; background: var(--neon); border-radius: 50%; display: inline-block; box-shadow: 0 0 8px var(--neon); }
+.hero-italic {
+  font-style: italic; font-weight: 300;
+  font-size: clamp(1.1rem, 3vw, 1.6rem);
+  color: var(--muted);
+  margin-bottom: 0.25rem;
+  opacity: 0; animation: fadeUp .7s .2s forwards;
+  letter-spacing: -0.01em;
+}
+.hero h1 {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  font-size: clamp(3.2rem, 10vw, 8.5rem);
+  line-height: 0.92;
+  letter-spacing: -0.04em;
+  margin-bottom: 1rem;
+  opacity: 0; animation: fadeUp .7s .3s forwards;
+}
+.hero h1 .neon { color: var(--neon); }
+.hero h1 .white { color: var(--text); }
+.hero-sub {
+  font-size: clamp(0.95rem, 1.8vw, 1.1rem);
+  color: var(--muted);
+  font-weight: 400;
+  max-width: 520px;
+  line-height: 1.75;
+  margin: 1.5rem auto 2.5rem;
+  opacity: 0; animation: fadeUp .7s .5s forwards;
+}
+.hero-btns {
+  display: flex; gap: 0.75rem; justify-content: center; align-items: center;
+  opacity: 0; animation: fadeUp .7s .65s forwards;
+  flex-wrap: wrap;
+}
+.btn-neon {
+  background: var(--neon); color: #000;
+  font-weight: 800; font-size: 0.9rem;
+  padding: 0.9rem 2.2rem;
+  border-radius: 100px;
+  text-decoration: none; border: none; cursor: none;
+  transition: box-shadow .25s, transform .2s;
+  box-shadow: 0 0 28px rgba(204,255,0,0.28);
+  letter-spacing: -0.01em;
+}
+.btn-neon:hover { box-shadow: var(--glow); transform: translateY(-2px) scale(1.02); }
+.btn-outline {
+  color: var(--muted); font-size: 0.9rem; font-weight: 500;
+  padding: 0.9rem 2rem;
+  border-radius: 100px;
+  text-decoration: none;
+  border: 1px solid var(--border2);
+  transition: border-color .2s, color .2s;
+  cursor: none;
+}
+.btn-outline:hover { border-color: var(--muted); color: var(--text); }
+
+/* THUMBNAIL STRIP */
+.thumb-strip {
+  display: flex; justify-content: center; gap: 1rem;
+  margin-top: 3.5rem;
+  padding: 0 1rem;
+  opacity: 0; animation: fadeUp .7s .8s forwards;
+  flex-wrap: wrap;
+}
+.thumb {
+  width: 180px; height: 112px;
+  border-radius: 12px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  flex-shrink: 0;
+  position: relative;
+  transition: transform .2s, border-color .2s;
+}
+.thumb:hover { transform: translateY(-4px) scale(1.03); border-color: rgba(204,255,0,0.3); }
+.thumb-inner {
+  width: 100%; height: 100%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2rem;
+  background: linear-gradient(135deg, var(--bg3), var(--bg4));
+}
+.thumb-label {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: linear-gradient(transparent, rgba(0,0,0,0.9));
+  padding: 0.5rem 0.6rem 0.4rem;
+  font-size: 0.65rem; font-weight: 600;
+  color: rgba(255,255,255,0.7);
+  text-transform: uppercase; letter-spacing: 0.05em;
+}
+
+/* STATS BAR */
+.stats-bar {
+  position: relative; z-index: 1;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg2);
+  overflow: hidden;
+}
+.stats-scroll {
+  display: flex; align-items: center;
+  animation: scrollLeft 22s linear infinite;
+  white-space: nowrap; width: max-content;
+}
+.stats-scroll:hover { animation-play-state: paused; }
+.stat-chip {
+  display: inline-flex; align-items: center; gap: 0.6rem;
+  padding: 1.1rem 2.5rem;
+  border-right: 1px solid var(--border);
+  flex-shrink: 0;
+}
+.stat-chip-num {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800; font-size: 1.5rem;
+  color: var(--neon);
+  letter-spacing: -0.03em;
+}
+.stat-chip-label { font-size: 0.78rem; color: var(--muted); font-weight: 500; }
+@keyframes scrollLeft { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* SECTIONS */
+.section { position: relative; z-index: 1; }
+.inner { max-width: 1100px; margin: 0 auto; padding: 6rem 2rem; }
+.label {
+  display: inline-block;
+  font-size: 0.68rem; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
+  color: var(--neon);
+  background: rgba(204,255,0,0.08);
+  border: 1px solid rgba(204,255,0,0.2);
+  padding: 0.3rem 0.9rem; border-radius: 100px;
+  margin-bottom: 1.25rem;
+}
+.big-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  font-size: clamp(2.4rem, 6vw, 5rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  margin-bottom: 1.25rem;
+}
+.big-title .neon { color: var(--neon); }
+.section-sub {
+  font-size: 1.05rem; color: var(--muted); font-weight: 400;
+  max-width: 500px; line-height: 1.75;
+  margin-bottom: 3.5rem;
+}
+
+/* EXPERIENCE SECTION */
+.exp-section { background: var(--bg); }
+.exp-hero-row {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 3rem; align-items: center;
+}
+.exp-left { }
+.exp-giant {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  font-size: clamp(5rem, 15vw, 12rem);
+  line-height: 0.85;
+  color: var(--neon);
+  letter-spacing: -0.06em;
+  line-height: 0.85;
+}
+.exp-giant-sub {
+  font-size: 1rem; color: var(--muted); font-weight: 400;
+  margin-top: 1rem; line-height: 1.7; max-width: 340px;
+}
+.channel-cards { display: flex; flex-direction: column; gap: 1rem; }
+.ch-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.25rem 1.5rem;
+  display: flex; align-items: center; gap: 1.25rem;
+  transition: border-color .2s, background .2s;
+}
+.ch-card:hover { border-color: rgba(204,255,0,0.25); background: rgba(204,255,0,0.02); }
+.ch-icon {
+  width: 46px; height: 46px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem; flex-shrink: 0;
+}
+.ch-icon.ig { background: rgba(228,64,95,0.12); }
+.ch-icon.yt { background: rgba(255,0,0,0.1); }
+.ch-icon.li { background: rgba(10,102,194,0.12); }
+.ch-name { font-weight: 700; font-size: 0.95rem; margin-bottom: 0.15rem; }
+.ch-stat { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 1.5rem; color: var(--neon); letter-spacing: -0.04em; line-height: 1; }
+.ch-stat-lbl { font-size: 0.7rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+
+/* CONNECTIONS SECTION */
+.connections-section { background: var(--bg2); }
+.conn-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem;
+}
+.conn-card {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.75rem;
+  display: flex; align-items: center; gap: 1.25rem;
+  transition: border-color .2s, transform .2s;
+}
+.conn-card:hover { border-color: rgba(204,255,0,0.3); transform: translateY(-3px); }
+.conn-avatar {
+  width: 56px; height: 56px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 1.1rem; color: #000;
+  background: var(--neon); flex-shrink: 0;
+  box-shadow: 0 0 20px rgba(204,255,0,0.3);
+}
+.conn-name { font-weight: 700; font-size: 1rem; margin-bottom: 0.2rem; }
+.conn-reach { font-size: 0.8rem; color: var(--neon); font-weight: 600; }
+.conn-handle { font-size: 0.75rem; color: var(--muted); margin-top: 0.15rem; }
+.conn-badge {
+  margin-left: auto; flex-shrink: 0;
+  background: rgba(204,255,0,0.1); border: 1px solid rgba(204,255,0,0.25);
+  color: var(--neon); font-size: 0.65rem; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  padding: 0.25rem 0.65rem; border-radius: 100px;
+}
+.conn-section-note {
+  margin-top: 2rem;
+  text-align: center;
+  font-size: 0.9rem; color: var(--muted);
+  font-style: italic;
+}
+.conn-section-note span { color: var(--text); font-style: normal; font-weight: 600; }
+
+/* CURRICULUM */
+.curriculum-section { background: var(--bg); }
+.curr-hero {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 20px; padding: 3rem;
+  margin-bottom: 1.25rem;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;
+  align-items: center;
+  position: relative; overflow: hidden;
+}
+.curr-hero::after {
+  content: '01';
+  position: absolute; right: 2rem; top: 50%; transform: translateY(-50%);
+  font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800;
+  font-size: 8rem; color: rgba(204,255,0,0.05);
+  letter-spacing: -0.05em; pointer-events: none;
+}
+.curr-hero-num {
+  font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800;
+  font-size: 5rem; color: var(--neon); opacity: 0.18;
+  line-height: 1; letter-spacing: -0.05em;
+}
+.curr-title { font-weight: 700; font-size: 1.5rem; margin-bottom: 0.75rem; letter-spacing: -0.02em; }
+.curr-desc { font-size: 0.9rem; color: var(--muted); line-height: 1.7; margin-bottom: 1.5rem; }
+.curr-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.ctag {
+  font-size: 0.7rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+  padding: 0.3rem 0.85rem; border-radius: 100px;
+  border: 1px solid var(--border2); color: var(--muted);
+  transition: border-color .2s, color .2s;
+}
+.ctag:hover { border-color: rgba(204,255,0,0.4); color: var(--neon); }
+.ctag.active { border-color: rgba(204,255,0,0.4); color: var(--neon); background: rgba(204,255,0,0.06); }
+.curr-right { display: flex; flex-direction: column; gap: 0.75rem; }
+.curr-item {
+  display: flex; align-items: center; gap: 0.75rem;
+  font-size: 0.9rem; color: rgba(255,255,255,0.75);
+}
+.curr-item::before {
+  content: '+'; color: var(--neon); font-weight: 700; font-size: 1rem; flex-shrink: 0;
+}
+.curr-bottom-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem;
+}
+.curr-card-sm {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 16px; padding: 2rem 1.75rem;
+  position: relative; overflow: hidden;
+  transition: border-color .2s, background .2s;
+}
+.curr-card-sm:hover { border-color: rgba(204,255,0,0.25); background: rgba(204,255,0,0.02); }
+.curr-card-num {
+  font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800;
+  font-size: 4rem; color: var(--neon); opacity: 0.1;
+  line-height: 1; letter-spacing: -0.05em; margin-bottom: 0.5rem;
+}
+.curr-card-title { font-weight: 700; font-size: 1rem; margin-bottom: 1rem; }
+.curr-card-items { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+.curr-card-items li {
+  font-size: 0.83rem; color: var(--muted);
+  display: flex; align-items: flex-start; gap: 0.5rem;
+}
+.curr-card-items li::before { content: '→'; color: var(--neon); flex-shrink: 0; font-size: 0.75rem; margin-top: 0.1rem; }
+
+/* WHY SECTION / FLOW */
+.why-section { background: var(--bg2); }
+.why-title-giant {
+  font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800;
+  font-size: clamp(3rem, 10vw, 8rem);
+  letter-spacing: -0.05em; line-height: 0.9;
+  color: rgba(255,255,255,0.06);
+  text-align: center;
+  margin-bottom: 3rem;
+  text-transform: uppercase;
+}
+.flow-container {
+  display: flex; align-items: center; justify-content: center;
+  gap: 0; flex-wrap: wrap;
+}
+.flow-node {
+  background: var(--bg3); border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.5rem 2rem;
+  text-align: center; min-width: 150px;
+  transition: border-color .2s, background .2s;
+}
+.flow-node:hover { border-color: rgba(204,255,0,0.3); }
+.flow-node.start { border-color: var(--neon); background: rgba(204,255,0,0.06); }
+.flow-node.end { border-color: var(--neon); background: rgba(204,255,0,0.06); }
+.flow-node-emoji { font-size: 1.8rem; margin-bottom: 0.5rem; }
+.flow-node-text { font-weight: 700; font-size: 0.9rem; line-height: 1.3; }
+.flow-node.end .flow-node-text { color: var(--neon); font-size: 1rem; }
+.flow-sep {
+  font-size: 1.8rem; color: var(--neon); margin: 0 0.5rem;
+}
+.flow-fork { display: flex; flex-direction: column; gap: 0.75rem; }
+.flow-fork .flow-node { min-width: 140px; }
+.why-cta-box {
+  margin-top: 3rem;
+  background: var(--bg3); border: 1px solid var(--border);
+  border-radius: 20px; padding: 2.5rem;
+  text-align: center;
+}
+.why-cta-box h3 { font-weight: 700; font-size: 1.4rem; letter-spacing: -0.02em; margin-bottom: 0.5rem; }
+.why-cta-box p { color: var(--muted); font-size: 0.9rem; max-width: 480px; margin: 0 auto 1.75rem; line-height: 1.7; }
+
+/* ACHIEVEMENTS */
+.ach-section { background: var(--bg); }
+.ach-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem;
+}
+.ach-card {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 16px; padding: 2rem;
+  position: relative; overflow: hidden;
+  transition: border-color .2s, transform .2s;
+}
+.ach-card:hover { border-color: rgba(204,255,0,0.3); transform: translateY(-3px); }
+.ach-icon { font-size: 1.75rem; margin-bottom: 1rem; }
+.ach-num {
+  font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800;
+  font-size: 2.2rem; color: var(--neon);
+  letter-spacing: -0.04em; line-height: 1; margin-bottom: 0.3rem;
+}
+.ach-label { font-weight: 600; font-size: 0.95rem; margin-bottom: 0.35rem; }
+.ach-desc { font-size: 0.82rem; color: var(--muted); line-height: 1.6; }
+.ach-card.wide { grid-column: span 2; }
+.ach-highlight {
+  background: linear-gradient(135deg, rgba(204,255,0,0.08), rgba(204,255,0,0.02));
+  border-color: rgba(204,255,0,0.25);
+}
+
+/* TESTIMONIALS */
+.testi-section { background: var(--bg2); }
+.testi-grid {
+  columns: 3; column-gap: 1.25rem;
+}
+.testi-card {
+  background: var(--bg3); border: 1px solid var(--border);
+  border-radius: 16px; padding: 1.75rem;
+  margin-bottom: 1.25rem; break-inside: avoid;
+  transition: border-color .2s;
+}
+.testi-card:hover { border-color: rgba(204,255,0,0.2); }
+.testi-stars { color: var(--neon); font-size: 0.85rem; letter-spacing: 0.05em; margin-bottom: 0.75rem; }
+.testi-text {
+  font-size: 0.9rem; line-height: 1.72; color: rgba(245,245,245,0.75);
+  margin-bottom: 1.25rem; font-style: italic; font-weight: 300;
+}
+.testi-person { display: flex; align-items: center; gap: 0.75rem; }
+.testi-av {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: var(--neon); color: #000;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 800; font-size: 0.8rem; flex-shrink: 0;
+}
+.testi-name { font-weight: 700; font-size: 0.88rem; }
+.testi-tag { font-size: 0.72rem; color: var(--neon); font-weight: 500; }
+.testi-result {
+  margin-top: 1rem; padding: 0.55rem 0.85rem;
+  background: rgba(204,255,0,0.07); border: 1px solid rgba(204,255,0,0.18);
+  border-radius: 8px; font-size: 0.75rem; font-weight: 700; color: var(--neon);
+  letter-spacing: 0.03em;
+}
+
+/* PRICING */
+.pricing-section { background: var(--bg); }
+.pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; }
+.price-card {
+  background: var(--bg2); border: 1px solid var(--border);
+  border-radius: 20px; padding: 2.5rem;
+  position: relative;
+  transition: transform .25s, border-color .2s;
+}
+.price-card:hover { transform: translateY(-5px); }
+.price-card.hot {
+  border-color: var(--neon);
+  background: linear-gradient(160deg, rgba(204,255,0,0.05), var(--bg2));
+}
+.price-popular {
+  position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+  background: var(--neon); color: #000;
+  font-size: 0.65rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase;
+  padding: 0.3rem 1rem; border-radius: 100px; white-space: nowrap;
+}
+.price-tier { font-size: 0.68rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin-bottom: 1rem; }
+.price-crossed { text-decoration: line-through; color: var(--dim); font-size: 1rem; margin-bottom: 0.15rem; }
+.price-amount {
+  font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800;
+  font-size: 3.2rem; color: var(--text);
+  letter-spacing: -0.05em; line-height: 1;
+}
+.price-amount sup { font-size: 1.5rem; vertical-align: super; margin-right: 0.1rem; }
+.price-gst { font-size: 0.72rem; color: var(--muted); margin-top: 0.2rem; margin-bottom: 0.35rem; }
+.price-desc { font-size: 0.85rem; color: var(--muted); margin-bottom: 2rem; line-height: 1.6; }
+.price-includes { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--dim); margin-bottom: 1rem; }
+.price-features { list-style: none; margin-bottom: 2.5rem; }
+.price-features li {
+  font-size: 0.87rem; color: rgba(245,245,245,0.72);
+  padding: 0.5rem 0; border-bottom: 1px solid var(--border);
+  display: flex; align-items: flex-start; gap: 0.65rem;
+}
+.price-features li::before { content: '+'; color: var(--neon); font-weight: 800; flex-shrink: 0; }
+.price-features li.featured { color: var(--text); font-weight: 500; }
+.price-btn {
+  display: block; width: 100%; padding: 0.9rem;
+  text-align: center; font-weight: 800; font-size: 0.88rem; letter-spacing: 0.01em;
+  border-radius: 100px; text-decoration: none; cursor: none;
+  transition: all .2s;
+}
+.price-btn.default { border: 1px solid var(--border2); color: var(--text); background: transparent; }
+.price-btn.default:hover { border-color: var(--neon); color: var(--neon); }
+.price-btn.neon-btn { background: var(--neon); color: #000; border: none; box-shadow: 0 0 24px rgba(204,255,0,0.25); }
+.price-btn.neon-btn:hover { box-shadow: var(--glow); transform: translateY(-1px); }
+
+/* FAQ */
+.faq-section { background: var(--bg2); }
+.faq-title { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: clamp(2.5rem, 7vw, 5.5rem); letter-spacing: -0.04em; text-align: center; margin-bottom: 3rem; }
+.faq-list { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 0; }
+.faq-item { border-bottom: 1px solid var(--border); overflow: hidden; }
+.faq-q {
+  width: 100%; background: none; border: none; cursor: none;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 1.4rem 0; gap: 1rem;
+  text-align: left; color: var(--text);
+  font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 700;
+  font-size: 0.95rem; letter-spacing: -0.01em;
+  text-transform: uppercase; letter-spacing: 0.04em;
+}
+.faq-plus {
+  width: 32px; height: 32px; flex-shrink: 0;
+  border-radius: 8px; background: var(--bg3);
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.2rem; font-weight: 300; color: var(--muted);
+  transition: background .2s, color .2s, transform .3s;
+}
+.faq-item.open .faq-plus { background: rgba(204,255,0,0.1); color: var(--neon); transform: rotate(45deg); border-color: rgba(204,255,0,0.3); }
+.faq-a {
+  max-height: 0; overflow: hidden;
+  transition: max-height .35s ease, padding .35s;
+  font-size: 0.9rem; color: var(--muted); line-height: 1.75;
+  padding: 0;
+}
+.faq-item.open .faq-a { max-height: 200px; padding-bottom: 1.25rem; }
+
+/* FOOTER */
+footer {
+  background: var(--bg); border-top: 1px solid var(--border);
+  position: relative; z-index: 1; overflow: hidden;
+}
+.footer-hero-img {
+  width: 100%; height: 200px;
+  background: linear-gradient(to bottom, transparent, var(--bg)),
+    radial-gradient(ellipse 100% 100% at 50% 0%, rgba(204,255,0,0.06), transparent 80%);
+  position: relative;
+}
+.footer-hero-img-line {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  height: 1px; background: linear-gradient(90deg, transparent, rgba(204,255,0,0.3), transparent);
+}
+.footer-inner { max-width: 1100px; margin: 0 auto; padding: 3rem 2rem 2rem; }
+.footer-top {
+  display: flex; justify-content: space-between; align-items: flex-start;
+  margin-bottom: 3rem; padding-bottom: 3rem;
+  border-bottom: 1px solid var(--border);
+  gap: 3rem; flex-wrap: wrap;
+}
+.footer-brand-name {
+  font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800;
+  font-size: 1.2rem; color: var(--text); margin-bottom: 0.5rem;
+  letter-spacing: -0.02em;
+}
+.footer-brand-name span { color: var(--neon); }
+.footer-tagline { font-size: 0.85rem; color: var(--muted); max-width: 240px; line-height: 1.65; font-style: italic; margin-bottom: 1rem; }
+.footer-email { font-size: 0.82rem; color: var(--muted); }
+.footer-email a { color: var(--neon); text-decoration: none; font-weight: 600; }
+.footer-links-group { display: flex; gap: 4rem; }
+.footer-col-heading { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.18em; text-transform: uppercase; color: var(--dim); margin-bottom: 1.1rem; }
+.footer-col a { display: block; font-size: 0.88rem; color: rgba(245,245,245,0.55); text-decoration: none; margin-bottom: 0.65rem; transition: color .2s; }
+.footer-col a:hover { color: var(--text); }
+.footer-bottom { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; }
+.footer-made { font-size: 0.82rem; color: var(--muted); }
+.footer-made strong { color: var(--neon); }
+.footer-copy { font-size: 0.78rem; color: var(--dim); }
+
+/* SCROLL REVEAL */
+.reveal { opacity: 0; transform: translateY(30px); transition: opacity .75s, transform .75s; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: .1s; }
+.reveal-delay-2 { transition-delay: .2s; }
+.reveal-delay-3 { transition-delay: .3s; }
+
+/* ANIMATIONS */
+@keyframes fadeUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+
+/* RESPONSIVE */
+@media (max-width: 860px) {
+  nav { width: calc(100% - 24px); padding: 0 1.25rem; }
+  .nav-links { display: none; }
+  .inner { padding: 4.5rem 1.25rem; }
+  .exp-hero-row, .curr-hero, .conn-grid { grid-template-columns: 1fr; }
+  .curr-bottom-grid { grid-template-columns: 1fr; }
+  .ach-grid { grid-template-columns: 1fr 1fr; }
+  .ach-card.wide { grid-column: span 1; }
+  .testi-grid { columns: 1; }
+  .pricing-grid { grid-template-columns: 1fr; }
+  .footer-top { flex-direction: column; }
+  .flow-container { flex-direction: column; gap: 0.75rem; }
+  .flow-sep { transform: rotate(90deg); }
+  .flow-fork { flex-direction: column; }
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursor-ring"></div>
+<div class="grid-bg"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">The<span>Social</span>MediaAcademy.in</a>
+  <ul class="nav-links">
+    <li><a href="#why">Why us</a></li>
+    <li><a href="#curriculum">What you'll learn</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#hire">Hire from us</a></li>
+  </ul>
+  <a href="https://docs.google.com/forms/d/e/1FAIpQLSe2rNjWmWsXFXfEg_XhNzNK4ZuQA1ttSI-0GtFcI-VbvqPoHQ/viewform?usp=sharing&ouid=117597344038682107473" target="_blank" rel="noopener" class="nav-cta">Join Now</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero section">
+  <div class="hero-glow"></div>
+  <div class="hero-badge"><span class="hero-pill"></span> <span>Abhishek Nair presents</span></div>
+  <p class="hero-italic">not just a</p>
+  <h1>
+    <span class="neon">Social Media</span><br>
+    <span class="white">Academy</span>
+  </h1>
+  <p class="hero-sub">The ultimate beginner-friendly social media growth cohort, now powered with the most insane AI tools ever. Build your dream. Not someone else's.</p>
+  <div class="hero-btns">
+    <a href="https://docs.google.com/forms/d/e/1FAIpQLSe2rNjWmWsXFXfEg_XhNzNK4ZuQA1ttSI-0GtFcI-VbvqPoHQ/viewform?usp=sharing&ouid=117597344038682107473" target="_blank" rel="noopener" class="btn-neon">Join now</a>
+    <a href="#curriculum" class="btn-outline">See Curriculum</a>
+  </div>
+  <div class="thumb-strip">
+    <div class="thumb"><div class="thumb-inner">📱</div><div class="thumb-label">Content Strategy</div></div>
+    <div class="thumb"><div class="thumb-inner">🤖</div><div class="thumb-label">AI Workflows</div></div>
+    <div class="thumb"><div class="thumb-inner">📈</div><div class="thumb-label">Growth Hacks</div></div>
+    <div class="thumb"><div class="thumb-inner">💰</div><div class="thumb-label">Monetisation</div></div>
+    <div class="thumb"><div class="thumb-inner">🎯</div><div class="thumb-label">Brand Deals</div></div>
+  </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stats-scroll">
+    <div class="stat-chip"><span class="stat-chip-num">7L+</span><span class="stat-chip-label">Total Reach</span></div>
+    <div class="stat-chip"><span class="stat-chip-num">2000+</span><span class="stat-chip-label">Community Members</span></div>
+    <div class="stat-chip"><span class="stat-chip-num">₹1.38L</span><span class="stat-chip-label">Earned in 2 Months</span></div>
+    <div class="stat-chip"><span class="stat-chip-num">120+</span><span class="stat-chip-label">Playbook Sales</span></div>
+    <div class="stat-chip"><span class="stat-chip-num">200K</span><span class="stat-chip-label">YouTube Reach</span></div>
+    <div class="stat-chip"><span class="stat-chip-num">₹10K+</span><span class="stat-chip-label">Sponsorship Earned</span></div>
+    <div class="stat-chip"><span class="stat-chip-num">2</span><span class="stat-chip-label">Public Speeches</span></div>
+    <div class="stat-chip"><span class="stat-chip-num">10+</span><span class="stat-chip-label">Personal Mentees</span></div>
+    <!-- duplicate for infinite loop -->
+    <div class="stat-chip"><span class="stat-chip-num">7L+</span><span class="stat-chip-label">Total Reach</span></div>
+    <div class="stat-chip"><span class="stat-chip-num">2000+</span><span class="stat-chip-label">Community Members</span></div>
+    <div class="stat-chip"><span class="stat-chip-num">₹1.38L</span><span class="stat-chip-label">Earned in 2 Months</span></div>
+    <div class="stat-chip"><span class="stat-chip-num">120+</span><span class="stat-chip-label">Playbook Sales</span></div>
+    <div class="stat-chip"><span class="stat-chip-num">200K</span><span class="stat-chip-label">YouTube Reach</span></div>
+    <div class="stat-chip"><span class="stat-chip-num">₹10K+</span><span class="stat-chip-label">Sponsorship Earned</span></div>
+    <div class="stat-chip"><span class="stat-chip-num">2</span><span class="stat-chip-label">Public Speeches</span></div>
+    <div class="stat-chip"><span class="stat-chip-num">10+</span><span class="stat-chip-label">Personal Mentees</span></div>
+  </div>
+</div>
+
+<!-- EXPERIENCE -->
+<section class="exp-section section" id="why">
+  <div class="inner">
+    <div class="exp-hero-row">
+      <div class="exp-left reveal">
+        <div class="label">Teaching my</div>
+        <div class="exp-giant">6<br>YEARS</div>
+        <p style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:800;font-size:clamp(1.8rem,4vw,2.8rem);letter-spacing:-0.04em;margin-bottom:0.5rem;">of experience<br>in 3 months!</p>
+        <p class="exp-giant-sub">With proven success in content creation, brand deals, freelancing, and building automated AI systems — Abhishek will reveal the exact playbook that took him from 0 to 7 Lakh+ reach and ₹1.38 Lakh in just 2 months. And he's just getting started.</p>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSe2rNjWmWsXFXfEg_XhNzNK4ZuQA1ttSI-0GtFcI-VbvqPoHQ/viewform?usp=sharing&ouid=117597344038682107473" target="_blank" rel="noopener" class="btn-neon" style="display:inline-block;margin-top:2rem;">Join now</a>
+      </div>
+      <div class="channel-cards reveal reveal-delay-1">
+        <div class="ch-card">
+          <div class="ch-icon ig">📸</div>
+          <div>
+            <div class="ch-name">Instagram</div>
+            <div class="ch-stat">7L+</div>
+            <div class="ch-stat-lbl">Total Reach & Engagement</div>
+          </div>
+        </div>
+        <div class="ch-card">
+          <div class="ch-icon yt">▶</div>
+          <div>
+            <div class="ch-name">YouTube</div>
+            <div class="ch-stat">200K+</div>
+            <div class="ch-stat-lbl">Channel Reach</div>
+          </div>
+        </div>
+        <div class="ch-card">
+          <div class="ch-icon li">💼</div>
+          <div>
+            <div class="ch-name">Personal Brand</div>
+            <div class="ch-stat">2000+</div>
+            <div class="ch-stat-lbl">Community Members</div>
+          </div>
+        </div>
+        <div class="ch-card" style="border-color:rgba(204,255,0,0.25);background:rgba(204,255,0,0.03);">
+          <div class="ch-icon" style="background:rgba(204,255,0,0.12);font-size:1.3rem;">🎤</div>
+          <div>
+            <div class="ch-name">Speaking Career</div>
+            <div class="ch-stat">TEDx</div>
+            <div class="ch-stat-lbl">Speaker — Coming Soon</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONNECTIONS -->
+<section class="connections-section section">
+  <div class="inner">
+    <div class="reveal">
+      <div class="label">The Network</div>
+      <h2 class="big-title">Connected to the <span class="neon">Biggest Names</span></h2>
+      <p class="section-sub">When your mentor has direct lines to the top 1% of social media creators in India — that network becomes yours too.</p>
+    </div>
+    <div class="conn-grid reveal">
+      <div class="conn-card">
+        <div class="conn-avatar">D</div>
+        <div>
+          <div class="conn-name">Dhairya</div>
+          <div class="conn-reach">12 Million+ Reach · 100K+ Followers</div>
+          <div class="conn-handle">Close Personal Connection</div>
+        </div>
+        <div class="conn-badge">Close Friend</div>
+      </div>
+      <div class="conn-card">
+        <div class="conn-avatar" style="background:rgba(204,255,0,0.8);">S</div>
+        <div>
+          <div class="conn-name">Shivprizz</div>
+          <div class="conn-reach">100M+ IG Reach · 1M+ Followers · 100K YT</div>
+          <div class="conn-handle">Collab & Connection</div>
+        </div>
+        <div class="conn-badge">Connected</div>
+      </div>
+      <div class="conn-card">
+        <div class="conn-avatar" style="background:#a855f7;">O</div>
+        <div>
+          <div class="conn-name">Orry</div>
+          <div class="conn-reach">Celebrity · Pop Culture Icon</div>
+          <div class="conn-handle">Network Connection</div>
+        </div>
+        <div class="conn-badge">Connected</div>
+      </div>
+      <div class="conn-card">
+        <div class="conn-avatar" style="background:#3b82f6;">🏢</div>
+        <div>
+          <div class="conn-name">Top Brands</div>
+          <div class="conn-reach">PixelPop · SuperProfile · 10K+ Sponsors</div>
+          <div class="conn-handle">Brand Partnerships & Collabs</div>
+        </div>
+        <div class="conn-badge">Partner</div>
+      </div>
+    </div>
+    <p class="conn-section-note reveal">These are <span>real relationships</span> — not just follow-backs. When you're in our community, you're one introduction away from the people who run this space.</p>
+  </div>
+</section>
+
+<!-- CURRICULUM -->
+<section class="curriculum-section section" id="curriculum">
+  <div class="inner">
+    <div class="reveal">
+      <div class="label">What you'll learn</div>
+      <h2 class="big-title">What you'll learn<br>in this <span class="neon">Cohort</span></h2>
+      <p class="section-sub">A battle-tested curriculum built from Abhishek's 6 years of real growth — not borrowed theory.</p>
+    </div>
+    <div class="curr-hero reveal">
+      <div>
+        <div class="curr-hero-num">01</div>
+        <div class="curr-title">Advanced Social Media Strategy</div>
+        <p class="curr-desc">The complete A→Z system for growing any account from scratch. From content planning and packaging to full-scale data analytics and community management.</p>
+        <div class="curr-tags">
+          <span class="ctag active">Content Planning</span>
+          <span class="ctag active">Data Analytics</span>
+          <span class="ctag">Community Mgmt</span>
+          <span class="ctag">Trend Forecasting</span>
+          <span class="ctag">Viral Frameworks</span>
+        </div>
+      </div>
+      <div class="curr-right">
+        <div class="curr-item">A → Z of Social Media Growth</div>
+        <div class="curr-item">Content Packaging & Scripting</div>
+        <div class="curr-item">Audience Psychology & Hook Writing</div>
+        <div class="curr-item">Analytics & Data-Driven Decisions</div>
+        <div class="curr-item">Community Building Systems</div>
+        <div class="curr-item">Monetisation Strategies that Actually Work</div>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSe2rNjWmWsXFXfEg_XhNzNK4ZuQA1ttSI-0GtFcI-VbvqPoHQ/viewform?usp=sharing&ouid=117597344038682107473" target="_blank" rel="noopener" class="btn-neon" style="display:inline-block;margin-top:1rem;">Join now</a>
+      </div>
+    </div>
+    <div class="curr-bottom-grid reveal">
+      <div class="curr-card-sm">
+        <div class="curr-card-num">02</div>
+        <div class="curr-card-title">Platform Mastery</div>
+        <ul class="curr-card-items">
+          <li>Deep dive into Instagram Reels & Stories</li>
+          <li>LinkedIn personal brand domination</li>
+          <li>YouTube Shorts & long-form strategy</li>
+          <li>Algorithm science & timing hacks</li>
+        </ul>
+      </div>
+      <div class="curr-card-sm">
+        <div class="curr-card-num">03</div>
+        <div class="curr-card-title">Personal Branding & Freelancing</div>
+        <ul class="curr-card-items">
+          <li>Storytelling & Scripting frameworks</li>
+          <li>How to pitch & close brand deals</li>
+          <li>Build your own social media agency</li>
+          <li>Get placements at top companies</li>
+        </ul>
+      </div>
+      <div class="curr-card-sm" style="border-color:rgba(204,255,0,0.2);background:rgba(204,255,0,0.025);">
+        <div style="position:absolute;top:1.25rem;right:1.25rem;background:rgba(204,255,0,0.15);border:1px solid rgba(204,255,0,0.3);color:var(--neon);font-size:0.62rem;font-weight:800;letter-spacing:0.1em;text-transform:uppercase;padding:0.2rem 0.65rem;border-radius:100px;">NEW</div>
+        <div class="curr-card-num" style="opacity:0.25;">04</div>
+        <div class="curr-card-title">The AI Creative Studio</div>
+        <ul class="curr-card-items">
+          <li>Build AI systems to automate your content</li>
+          <li>AI design tools for creatives</li>
+          <li>AI video editing & automation</li>
+          <li>Workflow hacks used by Abhishek himself</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY / FLOW -->
+<section class="why-section section" id="hire">
+  <div class="inner">
+    <div class="why-title-giant">WHY THIS COHORT?</div>
+    <div class="flow-container reveal">
+      <div class="flow-node start">
+        <div class="flow-node-emoji">🧠</div>
+        <div class="flow-node-text">Learn the<br><em style="color:var(--neon);font-style:italic;">Skill</em></div>
+      </div>
+      <div class="flow-sep">→</div>
+      <div class="flow-fork">
+        <div class="flow-node">
+          <div class="flow-node-emoji">💻</div>
+          <div class="flow-node-text">Freelance / Grow an Agency</div>
+        </div>
+        <div class="flow-node">
+          <div class="flow-node-emoji">🏢</div>
+          <div class="flow-node-text">Get a Placement</div>
+        </div>
+        <div class="flow-node">
+          <div class="flow-node-emoji">📱</div>
+          <div class="flow-node-text">Grow on Social Media</div>
+        </div>
+      </div>
+      <div class="flow-sep">→</div>
+      <div class="flow-node end">
+        <div class="flow-node-emoji">💸</div>
+        <div class="flow-node-text">Make<br>Money</div>
+      </div>
+    </div>
+    <div class="why-cta-box reveal">
+      <h3>we teach you everything</h3>
+      <p>Not just how to grow on social — but how to get your first freelance gig, how to start your own agency, how to build automated AI systems, how to land brand deals, how to coach others. One cohort. Infinite upside.</p>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSe2rNjWmWsXFXfEg_XhNzNK4ZuQA1ttSI-0GtFcI-VbvqPoHQ/viewform?usp=sharing&ouid=117597344038682107473" target="_blank" rel="noopener" class="btn-neon">Join Now</a>
+    </div>
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section class="ach-section section">
+  <div class="inner">
+    <div class="reveal">
+      <div class="label">The proof</div>
+      <h2 class="big-title">What Abhishek<br>has <span class="neon">Already Built</span></h2>
+      <p class="section-sub">This isn't theory. This is a track record that speaks louder than any sales page.</p>
+    </div>
+    <div class="ach-grid reveal">
+      <div class="ach-card ach-highlight wide">
+        <div class="ach-icon">💰</div>
+        <div class="ach-num">₹1,38,000+</div>
+        <div class="ach-label">Earned in just 2 months — and still growing</div>
+        <div class="ach-desc">From brand deals, playbook sales, coaching, and sponsorships combined. Built entirely from personal brand and content — zero investment.</div>
+      </div>
+      <div class="ach-card">
+        <div class="ach-icon">📖</div>
+        <div class="ach-num">120+ Sales</div>
+        <div class="ach-label">Social Media Playbook</div>
+        <div class="ach-desc">Sold his flagship playbook to 120+ buyers, generating ₹60,000+ in revenue — all organically from his audience.</div>
+      </div>
+      <div class="ach-card">
+        <div class="ach-icon">🤝</div>
+        <div class="ach-num">₹10K+</div>
+        <div class="ach-label">Sponsorship Deals</div>
+        <div class="ach-desc">Landed paid sponsorships with brands like PixelPop and SuperProfile — proving the exact strategy he now teaches.</div>
+      </div>
+      <div class="ach-card">
+        <div class="ach-icon">🤖</div>
+        <div class="ach-num">Multiple</div>
+        <div class="ach-label">AI Systems Built</div>
+        <div class="ach-desc">Created fully custom AI automation systems to streamline content creation, scheduling, and engagement — saving hours daily.</div>
+      </div>
+      <div class="ach-card">
+        <div class="ach-icon">🎤</div>
+        <div class="ach-num">2 Speeches</div>
+        <div class="ach-label">Public Speaking & TEDx Track</div>
+        <div class="ach-desc">Has spoken at public events and is on track to become a TEDx Speaker — building influence beyond just digital reach.</div>
+      </div>
+      <div class="ach-card">
+        <div class="ach-icon">🧑‍🎓</div>
+        <div class="ach-num">10+</div>
+        <div class="ach-label">Personally Coached</div>
+        <div class="ach-desc">Has 1-on-1 coached over 10 individuals, each seeing significant growth in followers, income, and brand clarity.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi-section section">
+  <div class="inner">
+    <div class="reveal">
+      <div class="label">Success Stories</div>
+      <h2 class="big-title" style="margin-bottom:3rem;">More Success<br><span class="neon">Stories</span></h2>
+    </div>
+    <div class="testi-grid reveal">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Enrolling was one of my best decisions. The cohort teaches way beyond social media — they teach storytelling, freelancing, everything you actually need to grow. I went from zero to monetised in 3 months."</p>
+        <div class="testi-person">
+          <div class="testi-av">RK</div>
+          <div><div class="testi-name">Rahul Khanna</div><div class="testi-tag">@rahul.builds</div></div>
+        </div>
+        <div class="testi-result">📈 0 → 50K followers in 90 days</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"I started earning ₹50–60K a month within a few months. I learned not just content but how to write killer scripts, master storytelling, freelance, and build my brand. Genuinely changed everything."</p>
+        <div class="testi-person">
+          <div class="testi-av">PS</div>
+          <div><div class="testi-name">Priya Sharma</div><div class="testi-tag">@priyacreates</div></div>
+        </div>
+        <div class="testi-result">💰 ₹50–60K/month from content</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"I was a 2nd-year B.Tech student with no clue how to start. Now I earn ₹40K a month doing social media. The cohort taught me how to talk to clients, negotiate, and close deals."</p>
+        <div class="testi-person">
+          <div class="testi-av">SK</div>
+          <div><div class="testi-name">Satwik Kumar</div><div class="testi-tag">@satwikgrows</div></div>
+        </div>
+        <div class="testi-result">🎓 Student → ₹40K/month</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"The AI tools module alone is worth the entire fee. I've automated 70% of my workflow. What took 8 hours now takes under an hour. This is the real unfair advantage."</p>
+        <div class="testi-person">
+          <div class="testi-av">AM</div>
+          <div><div class="testi-name">Arjun Mehta</div><div class="testi-tag">@arjunbuilds</div></div>
+        </div>
+        <div class="testi-result">⚡ 70% of workflow automated</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Worked with a foreign client just months after the cohort and got paid $800 for a single project. I realised this didn't just make me better at content — it made me believe I could actually build a career."</p>
+        <div class="testi-person">
+          <div class="testi-av">NV</div>
+          <div><div class="testi-name">Neha Verma</div><div class="testi-tag">@nehacreates</div></div>
+        </div>
+        <div class="testi-result">🌍 $800 from first foreign client</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"I quit my corporate job and now run my own content agency with 4 clients. The mindset shifts in the cohort were as powerful as the tactics. If you're serious, this is it."</p>
+        <div class="testi-person">
+          <div class="testi-av">VR</div>
+          <div><div class="testi-name">Vikram Rao</div><div class="testi-tag">@vikramdigital</div></div>
+        </div>
+        <div class="testi-result">🚀 Quit job, owns content agency</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing-section section" id="pricing">
+  <div class="inner">
+    <div class="reveal" style="text-align:center;">
+      <div class="label" style="margin:0 auto 1.25rem;">Simple Pricing</div>
+      <h2 class="big-title" style="text-align:center;">The Best Prices<br><span class="neon">Ever.</span></h2>
+      <p class="section-sub" style="margin:0 auto 3rem;text-align:center;">Pick your plan and start growing today. One flat fee.</p>
+    </div>
+    <div class="pricing-grid reveal">
+      <!-- STARTER -->
+      <div class="price-card">
+        <div class="price-tier">Starter</div>
+        <div class="price-crossed">₹8,000</div>
+        <div class="price-amount"><sup>₹</sup>4,999</div>
+        <div class="price-gst">+GST</div>
+        <div class="price-desc">For students passionate about learning social media and building a personal brand from scratch.</div>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSe2rNjWmWsXFXfEg_XhNzNK4ZuQA1ttSI-0GtFcI-VbvqPoHQ/viewform?usp=sharing&ouid=117597344038682107473" target="_blank" rel="noopener" class="price-btn default">Join Now</a>
+        <div class="price-includes" style="margin-top:2rem;">What's included:</div>
+        <ul class="price-features">
+          <li>Studio Quality Lectures</li>
+          <li>Weekly 2 Live Classes</li>
+          <li>Access to Community</li>
+          <li>Templates & Frameworks</li>
+          <li>Certificate of Completion</li>
+        </ul>
+      </div>
+      <!-- GROWTH (MOST POPULAR) -->
+      <div class="price-card hot">
+        <div class="price-popular">🔥 Most Popular</div>
+        <div class="price-tier">Growth</div>
+        <div class="price-crossed">₹12,000</div>
+        <div class="price-amount"><sup>₹</sup>9,999</div>
+        <div class="price-gst">+GST</div>
+        <div class="price-desc">For creative minds eager to excel in social media growth, personal branding & content creation.</div>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSe2rNjWmWsXFXfEg_XhNzNK4ZuQA1ttSI-0GtFcI-VbvqPoHQ/viewform?usp=sharing&ouid=117597344038682107473" target="_blank" rel="noopener" class="price-btn neon-btn">Join Now</a>
+        <div class="price-includes" style="margin-top:2rem;">What's included:</div>
+        <ul class="price-features">
+          <li class="featured">Everything in Starter</li>
+          <li class="featured">Dedicated Mentors to Guide you</li>
+          <li class="featured">BONUS: Weekly Social Media Masterclasses</li>
+          <li class="featured">Social Media Asset Packs Worth ₹5,000</li>
+          <li>Priority Community Support</li>
+          <li>Access to Edit Battles & Community Games</li>
+        </ul>
+      </div>
+      <!-- PROFESSIONAL -->
+      <div class="price-card">
+        <div class="price-tier">Professional</div>
+        <div class="price-crossed">₹25,000</div>
+        <div class="price-amount"><sup>₹</sup>19,999</div>
+        <div class="price-gst">+GST</div>
+        <div class="price-desc">For those serious about building a full career — agency, placement, or major personal brand — in the social media industry.</div>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSe2rNjWmWsXFXfEg_XhNzNK4ZuQA1ttSI-0GtFcI-VbvqPoHQ/viewform?usp=sharing&ouid=117597344038682107473" target="_blank" rel="noopener" class="price-btn default">Join Now</a>
+        <div class="price-includes" style="margin-top:2rem;">What's included:</div>
+        <ul class="price-features">
+          <li class="featured">Everything in Growth</li>
+          <li class="featured">Personal Learning Manager</li>
+          <li class="featured">1-on-1 Profile Audits with Abhishek</li>
+          <li class="featured">Placement Leads worth ₹30K/Month</li>
+          <li class="featured">Special Private Group with Abhishek</li>
+          <li>Social Media Assets worth ₹10,000</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section section">
+  <div class="inner">
+    <h2 class="faq-title reveal">Got <span style="color:var(--neon)">Questions?</span></h2>
+    <div class="faq-list reveal">
+      <div class="faq-item open">
+        <button class="faq-q">What is the duration of the cohort? <span class="faq-plus">+</span></button>
+        <div class="faq-a">The cohort runs for 3 months with weekly live sessions, recorded lectures, and ongoing community support. You get lifetime access to all recordings.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Do I need any prior experience? <span class="faq-plus">+</span></button>
+        <div class="faq-a">Absolutely not. This cohort is specifically designed to be beginner-friendly. We start from the very basics and take you to advanced levels of social media strategy, branding, and monetisation.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">What platforms does the cohort cover? <span class="faq-plus">+</span></button>
+        <div class="faq-a">We do deep dives into Instagram, LinkedIn, and YouTube — covering content strategy, Reels, Shorts, long-form, algorithm understanding, and platform-specific monetisation tactics.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">How long will I have access to the content? <span class="faq-plus">+</span></button>
+        <div class="faq-a">Once enrolled, you get lifetime access to all recorded sessions, frameworks, templates, and asset packs. The community access also remains active beyond the cohort duration.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Can I actually earn money after this cohort? <span class="faq-plus">+</span></button>
+        <div class="faq-a">Yes — and students have. Within 2–3 months of the cohort, students have landed brand deals, placements at ₹40–80K/month, freelance clients, and even international projects. The framework is built for real outcomes, not just knowledge.</div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q">Is this cohort for students or working professionals? <span class="faq-plus">+</span></button>
+        <div class="faq-a">Both. Students use it to build income streams alongside college. Working professionals use it to transition into personal branding, social media careers, or freelancing on the side. The skills are universal.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-hero-img"><div class="footer-hero-img-line"></div></div>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand-name">The<span>Social</span>MediaAcademy.in</div>
+        <p class="footer-tagline">"Build your dream. Not someone else's."</p>
+        <p class="footer-email">Get in Touch: <a href="mailto:hello@thesocialmediaacademy.in">hello@thesocialmediaacademy.in</a></p>
+      </div>
+      <div class="footer-links-group">
+        <div class="footer-col">
+          <div class="footer-col-heading">Sections</div>
+          <a href="#why">Why us</a>
+          <a href="#curriculum">What you'll learn</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#hire">Why this Cohort?</a>
+        </div>
+        <div class="footer-col">
+          <div class="footer-col-heading">Pages</div>
+          <a href="#">Home</a>
+          <a href="#hire">Hire from us</a>
+          <a href="#">Privacy Policy</a>
+          <a href="#">404</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-made">Made with ❤️ by <strong>Abhishek Nair</strong> · TheSocialMediaAcademy.in</div>
+      <div class="footer-copy">© 2025 TheSocialMediaAcademy.in · All rights reserved.</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Custom cursor
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top = e.clientY + 'px';
+  setTimeout(() => {
+    ring.style.left = e.clientX + 'px';
+    ring.style.top = e.clientY + 'px';
+  }, 60);
+});
+document.querySelectorAll('a, button').forEach(el => {
+  el.addEventListener('mouseenter', () => { cursor.style.width = '18px'; cursor.style.height = '18px'; });
+  el.addEventListener('mouseleave', () => { cursor.style.width = '10px'; cursor.style.height = '10px'; });
+});
+
+// Scroll reveal
+const reveals = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }
+  });
+}, { threshold: 0.08 });
+reveals.forEach(el => io.observe(el));
+
+// FAQ accordion
+document.querySelectorAll('.faq-q').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.parentElement;
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  });
+});
+</script>
+</body>
+</html>
